@@ -3,7 +3,7 @@
 > **"Understand, don't just recall."**
 
 SAGE is a Socratic AI study companion powered by Gemini that helps students discover understanding before exams through voice-based Socratic dialogue — never telling them the answer, always helping them find it themselves.
-
+** Live Demo : https://dist-two-zeta-27.vercel.app/ **
 ---
 
 ## Tech Stack
