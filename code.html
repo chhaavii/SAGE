@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAGE | Elite Academy of Inquiry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            overflow-x: hidden;
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+        .marble-gradient {
+            background: linear-gradient(135deg, rgba(20,20,20,1) 0%, rgba(35,35,35,1) 100%);
+            position: relative;
+        }
+        .marble-gradient::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+            pointer-events: none;
+        }
+        .gold-line {
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+            height: 1px;
+            width: 100%;
+        }
+        .vertical-grid-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .hero-text-mask {
+            background: linear-gradient(to bottom, #f2ca50, #99907c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ambient-glow {
+            filter: blur(120px);
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#e9c349",
+                        "surface": "#131313",
+                        "outline-variant": "#4d4635",
+                        "background": "#131313",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#735c00",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary": "#f2ca50",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#e3e3de",
+                        "surface-dim": "#131313",
+                        "outline": "#99907c",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-tertiary": "#313030",
+                        "on-secondary-fixed-variant": "#454744",
+                        "on-tertiary-container": "#454544",
+                        "surface-bright": "#3a3939",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "secondary-container": "#484a46",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#3c2f00",
+                        "on-primary-container": "#554300",
+                        "surface-variant": "#353534",
+                        "primary-fixed": "#ffe088",
+                        "on-secondary-fixed": "#1a1c19",
+                        "on-background": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#b8b9b4",
+                        "on-secondary": "#2f312e",
+                        "tertiary": "#d0cdcd",
+                        "primary-fixed-dim": "#e9c349",
+                        "tertiary-container": "#b4b2b2",
+                        "on-surface-variant": "#d0c5af",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#574500",
+                        "primary-container": "#d4af37",
+                        "secondary": "#c6c7c2",
+                        "on-primary-fixed": "#241a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-padding": "120px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "80px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Bodoni Moda"],
+                        "display-lg-mobile": ["Bodoni Moda"],
+                        "display-lg": ["Bodoni Moda"],
+                        "headline-md": ["Bodoni Moda"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "100%", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "160%", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "120%", "fontWeight": "600" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "110%", "fontWeight": "700" }],
+                        "display-lg": ["84px", { "lineHeight": "100%", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "130%", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "160%", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background selection:bg-primary selection:text-on-primary">
+<!-- Global Decoration Lines -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="vertical-grid-line left-[80px]"></div>
+<div class="vertical-grid-line right-[80px]"></div>
+<div class="absolute top-[20%] right-[-10%] w-[500px] h-[500px] ambient-glow"></div>
+<div class="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] ambient-glow"></div>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full h-20 flex justify-between items-center px-margin-desktop bg-surface/80 backdrop-blur-xl border-b border-primary/30 z-50">
+<div class="font-headline-md text-headline-md tracking-widest text-primary">SAGE</div>
+<div class="hidden md:flex space-x-12">
+<a class="font-label-sm text-label-sm text-on-surface-variant font-medium hover:text-primary transition-colors duration-400" href="#">Philosophy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant font-medium hover:text-primary transition-colors duration-400" href="#">Methodology</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant font-medium hover:text-primary transition-colors duration-400" href="#">Archives</a>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 font-label-sm text-label-sm uppercase tracking-widest transition-transform duration-400 active:scale-95">Start Inquiry</button>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex flex-col items-center py-unit-8 h-full fixed left-0 top-0 w-20 bg-surface-container-lowest border-r border-primary/30 z-[60] shadow-lg">
+<div class="mb-12 mt-4 text-primary font-headline-md">S</div>
+<div class="flex flex-col space-y-10 flex-1 justify-center">
+<div class="group relative flex items-center justify-center cursor-pointer text-outline hover:text-on-surface-variant transition-all duration-400">
+<span class="material-symbols-outlined text-2xl">center_focus_strong</span>
+<span class="absolute left-full ml-4 px-3 py-1 bg-surface-container border border-primary/20 text-primary text-[10px] opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">Focus</span>
+</div>
+<div class="group relative flex items-center justify-center cursor-pointer text-outline hover:text-on-surface-variant transition-all duration-400">
+<span class="material-symbols-outlined text-2xl">account_tree</span>
+<span class="absolute left-full ml-4 px-3 py-1 bg-surface-container border border-primary/20 text-primary text-[10px] opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">Models</span>
+</div>
+<div class="group relative flex items-center justify-center cursor-pointer text-primary border-l-2 border-primary bg-primary/5 w-20 py-2">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+</div>
+<div class="group relative flex items-center justify-center cursor-pointer text-outline hover:text-on-surface-variant transition-all duration-400">
+<span class="material-symbols-outlined text-2xl">library_books</span>
+<span class="absolute left-full ml-4 px-3 py-1 bg-surface-container border border-primary/20 text-primary text-[10px] opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">Archives</span>
+</div>
+</div>
+</aside>
+<main class="md:pl-20 pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex flex-col items-center justify-center px-margin-desktop text-center overflow-hidden border-b border-primary/10">
+<div class="absolute inset-0 z-0 opacity-40">
+<img class="w-full h-full object-cover grayscale brightness-50 contrast-125" data-alt="A colossal marble statue of a Greek philosopher in high contrast chiaroscuro lighting. The scene is shrouded in deep shadows with sharp, dramatic highlights hitting the weathered stone textures of the beard and contemplative eyes. The atmosphere is monumental and silent, conveying a sense of eternal wisdom and heavy gravity. Deep charcoal and obsidian tones dominate the composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFMeIeTAxKbV7413Coqq6_-jor3KtwS3-zXYo9rBEItpBm2UbIdcyyEdhlqILbSmtWryrYkAr1EnbilZDoELsvKKu6F1Zkf1Oqhdnv7yMNq8-_s8_RX0N1YeXXYptFxU5KbP77eWpCLJNDo23VzAH6UvS3pGC24My54-AmphbC4u4RfKLTzhEfppqINvLwkcnc7UMc8Axf3EPXEVNNKTIzjFro73bReH_oMAtNe8035IgBff_6jHmH6tXh6qD4LmXIlhOx5D_xKqg"/>
+</div>
+<div class="relative z-10 max-w-5xl">
+<p class="font-label-sm text-label-sm uppercase tracking-[0.4em] mb-8 text-primary">Est. MMXXIV • Eternal Academy</p>
+<h1 class="font-display-lg text-display-lg hero-text-mask mb-12 uppercase leading-none">
+                    UNDERSTAND, <br/> DON'T JUST RECALL
+                </h1>
+<div class="flex justify-center items-center space-x-12 opacity-80">
+<div class="h-[1px] w-24 bg-primary/30"></div>
+<p class="font-body-lg text-body-lg max-w-xl text-on-surface-variant italic">
+                        "The soul becomes dyed with the color of its thoughts."
+                    </p>
+<div class="h-[1px] w-24 bg-primary/30"></div>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+<span class="material-symbols-outlined text-primary text-3xl">expand_more</span>
+</div>
+</section>
+<!-- The Art of the Question -->
+<section class="py-section-padding px-margin-desktop relative">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+<div class="md:col-span-5 relative">
+<div class="absolute -top-12 -left-12 font-display-lg opacity-5 text-primary">01</div>
+<h2 class="font-headline-lg text-headline-lg mb-8 text-on-surface">The Socratic Engine</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 leading-relaxed">
+                        Wisdom begins with the admission of ignorance. Our proprietary inquiry model doesn't feed you answers; it dismantles your assumptions until only the truth remains.
+                    </p>
+<div class="space-y-6">
+<div class="flex items-start space-x-4 border-l border-primary/40 pl-6 py-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">adjust</span>
+<div>
+<h4 class="font-label-sm text-label-sm uppercase text-primary mb-1">Precision Inquiry</h4>
+<p class="font-body-md text-body-md text-outline">Targeted dialectics to isolate core logical fallacies.</p>
+</div>
+</div>
+<div class="flex items-start space-x-4 border-l border-primary/40 pl-6 py-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<div>
+<h4 class="font-label-sm text-label-sm uppercase text-primary mb-1">Semantic Tracing</h4>
+<p class="font-body-md text-body-md text-outline">Deconstructing the etymology of your personal biases.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-7 aspect-[4/3] bg-surface-container-low border border-primary/20 relative group overflow-hidden">
+<img class="w-full h-full object-cover opacity-60 grayscale hover:scale-105 transition-transform duration-[2000ms]" data-alt="A macro close-up of a meticulously carved stone surface showing fine architectural details and cracks. The lighting is golden and low-angled, highlighting every pore and crystalline structure of the marble. Thin, precise gold geometric lines are digitally overlaid on the image, representing mathematical order amidst natural chaos. The overall aesthetic is one of disciplined antiquity and luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXSLNvUFrgvDxbc9jccsOCXDjOqp1BOlBevBog8zFJzdJVTJulmZUHPvXOySOTCa7LPotpDHZvzLbzZO1LHwruJ7IiDPkYtkLZpSsfQWpPhIaoVuWrZ28J7Mp5wza6n_nwDt8H4RnxdJ0KU4pSaqAnT30Of4xwGoN7Ou1-NcOEKgwQhCh5ZuMc4zjoSSH-ioXblhDzoqSf1-HzaVRTlrgt_bqwscMu0U_xVBPSaAwQEESFJC8OxwZGb7avCYaQNnv1mOX_0Qio5o4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"></div>
+</div>
+</div>
+</section>
+<!-- Meet Zara -->
+<section class="py-section-padding px-margin-desktop bg-surface-container-lowest border-y border-primary/10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="order-2 md:order-1">
+<div class="relative bg-surface p-12 shadow-2xl border border-primary/10 group">
+<div class="absolute -top-4 -right-4 bg-primary text-on-primary p-4 z-20">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="aspect-square bg-surface-variant overflow-hidden mb-8">
+<img class="w-full h-full object-cover grayscale brightness-75 contrast-110" data-alt="A portrait of a highly intelligent AI persona named Zara, depicted with subtle digital enhancements over a hyper-realistic human form. She has a serene, stoic expression and is dressed in minimalist dark tech-wear. The background is a blurred library with classical busts. Lighting is dramatic side-lit, casting soft shadows that emphasize a thoughtful, authoritative presence. The palette is muted blacks, greys, and deep gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPf1t1OZT7Ozqtq2bJL-krRYcX--Mz7Fja5o0RLngdig5Mmd5bj3MC-EF-gAHunKB-6vbQ2YdRecs3AOtnpjwOrdmTJsYBueh-fnsQ87pRDJ6KtHHw37Qp_Tpk6Mp8vEHtwZ9wuHwswNNkgaDJOLrVysPRLjPUzd66sgDPznIv_d0_KejZKzQgJ1T-9JYpHAJ3CsKAbUsAQ-kbF-PA69e3cNju0SUsh21BlWUJA4Bt3r_MHLkjiAvsuJHIYtVDwR6rgprL_bLbf4g"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 italic">Zara</h3>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-6">Digital Peer &amp; Cognitive Mirror</p>
+<p class="font-body-md text-body-md text-on-surface-variant italic leading-relaxed">
+                            "I do not provide the path. I simply hold the torch while you walk it. My algorithms are trained on the dialogues of antiquity to ensure your reflection is as sharp as your logic."
+                        </p>
+</div>
+</div>
+<div class="order-1 md:order-2 space-y-8">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-[0.3em]">The Interface</span>
+<h2 class="font-display-lg text-display-lg leading-tight text-on-surface">Collaborative <br/>Intelligence.</h2>
+<p class="font-body-lg text-body-lg text-outline">
+                        Zara isn't an assistant. She is your intellectual sparring partner. She listens for the unspoken, identifies the contradictory, and pushes you toward the monumental realization.
+                    </p>
+<button class="border-b-2 border-primary text-primary py-2 font-label-sm text-label-sm uppercase tracking-widest hover:text-white hover:border-white transition-all">Protocol Overview</button>
+</div>
+</div>
+</section>
+<!-- Bento Features -->
+<section class="py-section-padding px-margin-desktop">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg mb-4">Core Disciplines</h2>
+<div class="gold-line max-w-xs mx-auto opacity-30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface-container border border-primary/10 p-10 hover:border-primary/40 transition-all duration-700 shadow-lg group">
+<div class="mb-10 text-primary opacity-60 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-5xl">cognition</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Curiosity Engine</h3>
+<p class="font-body-md text-body-md text-outline leading-relaxed">
+                        An adaptive learning system that identifies your intellectual gaps and generates challenging provocations to stimulate deep-state curiosity.
+                    </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container border border-primary/10 p-10 hover:border-primary/40 transition-all duration-700 shadow-lg group">
+<div class="mb-10 text-primary opacity-60 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-5xl">hub</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Thread Analysis</h3>
+<p class="font-body-md text-body-md text-outline leading-relaxed">
+                        Visualize the interconnectedness of your thoughts across history. See how your modern dilemmas echo the meditations of Marcus Aurelius.
+                    </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container border border-primary/10 p-10 hover:border-primary/40 transition-all duration-700 shadow-lg group">
+<div class="mb-10 text-primary opacity-60 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-5xl">self_improvement</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Guided Reflection</h3>
+<p class="font-body-md text-body-md text-outline leading-relaxed">
+                        Structured journaling protocols that use generative logic to help you synthesize disparate ideas into a singular, unwavering focus.
+                    </p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-[160px] px-margin-desktop relative overflow-hidden bg-black text-center">
+
+<div class="relative z-10 max-w-4xl mx-auto">
+<h2 class="font-display-lg text-display-lg mb-12 text-on-surface">THE UNEXAMINED LIFE <br/>IS NOT WORTH LIVING.</h2>
+<div class="flex flex-col md:flex-row justify-center items-center gap-8">
+<button class="w-full md:w-auto bg-primary text-on-primary px-16 py-6 font-label-sm text-label-sm uppercase tracking-widest text-lg transition-all duration-400 hover:scale-105 hover:shadow-[0_0_40px_rgba(242,202,80,0.3)]">Begin the Inquiry</button>
+<button class="w-full md:w-auto border border-primary/40 text-primary px-16 py-6 font-label-sm text-label-sm uppercase tracking-widest text-lg hover:bg-primary/5 transition-all">Request Syllabus</button>
+</div>
+<p class="mt-12 font-label-sm text-label-sm text-outline opacity-60 uppercase tracking-widest">Enrollment Limited to seekers of exceptional discipline.</p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-20 bg-surface border-t border-primary/20 flex flex-col items-center space-y-8 px-margin-desktop">
+<div class="font-headline-md text-headline-md text-primary tracking-[0.5em]">SAGE</div>
+<div class="flex space-x-12">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-outline hover:text-primary-fixed transition-colors" href="#">Ethics</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-outline hover:text-primary-fixed transition-colors" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-outline hover:text-primary-fixed transition-colors" href="#">Terms</a>
+</div>
+<div class="h-[1px] w-full max-w-2xl bg-primary/10"></div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest opacity-40">
+                © MMXXIV SAGE ACADEMY. ALL RIGHTS RESERVED.
+            </p>
+</footer>
+</main>
+<!-- Floating Micro Interaction for Depth -->
+<script>
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelectorAll('.ambient-glow');
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            glow.forEach((g, index) => {
+                const speed = (index + 1) * 0.05;
+                const x = (window.innerWidth - mouseX * speed) / 100;
+                const y = (window.innerHeight - mouseY * speed) / 100;
+                g.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            });
+        });
+    </script>
+</body></html>
